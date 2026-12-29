@@ -3,6 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>stay-put 示範：往下拉彈弓</title>
+<meta name="description" content="在 Threads 裡往下拉，視窗會不會縮小？切換有裝和沒裝，自己拉拉看。">
+<meta property="og:title" content="往下拉，視窗會不會縮小？">
+<meta property="og:description" content="切換有裝和沒裝 stay-put，在 Threads 裡自己拉拉看。">
+<meta property="og:url" content="https://stay-put-spike.pages.dev/demo/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/Junhua9981/stay-put@main/demo/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 html,body{margin:0;height:100%;overflow:hidden}
 body{display:flex;flex-direction:column;font:16px/1.4 system-ui,sans-serif;background:#eef3ea;color:#1b2a20}
@@ -11,6 +17,7 @@ nav a{flex:1;padding:12px 6px;text-align:center;font-weight:600;text-decoration:
 nav a.on{background:#1b2a20;color:#fff}
 p{margin:0;padding:0 12px 8px}
 canvas{flex:1;min-height:0;width:100%;touch-action:none}
+footer{padding:8px 12px 14px;text-align:center}footer a{color:inherit;display:inline-block;padding:8px}
 </style>
 <script>
 const off = new URLSearchParams(location.search).has('off');
@@ -20,6 +27,7 @@ if (!off) document.write('<script src="../dist/auto.js"><\/script>');
 <nav><a href="?">有 stay-put</a><a href="?off">沒有</a></nav>
 <p id="s"></p>
 <canvas id="c"></canvas>
+<footer><a href="https://github.com/Junhua9981/stay-put">一行加到你的遊戲</a></footer>
 <script>
 document.querySelectorAll('nav a')[off ? 1 : 0].className = 'on';
 document.querySelectorAll('nav a').forEach(a => a.onclick = e => { e.preventDefault(); location.replace(a.href); });

@@ -2,7 +2,7 @@
 
 讓網頁小遊戲在 Threads 內建瀏覽器裡，往下拖也不會縮小或關閉視窗。零依賴，gzip 後約 1.2 KB。
 
-[English](#english)
+[試玩示範](https://stay-put-spike.pages.dev/demo/)（請從 Threads 點開）｜[English](#english)
 
 ## 用法
 
@@ -66,6 +66,10 @@ Instagram、Facebook、LINE 還沒測。歡迎用[檢查頁](demo/check.html)測
 - 瀏覽器不會替兩指同時點送出 `click`，和有沒有裝 stay-put 無關。雙手操作的按鈕請用 `pointerdown`。
 - Meta 沒有公開這個手勢的規則，Threads 改版後可能失效。
 
+## 致謝
+
+[onholdlab](https://github.com/onholdlab/crossroad) 和 [dot-lab](https://github.com/dot-connects/dot-lab) 先在自己的遊戲裡找到並公開「讓頁面離開頂端」的做法。stay-put 是重新撰寫的版本，沒有使用他們的程式碼。
+
 ## 開發
 
 ```sh
@@ -105,6 +109,8 @@ guard.release();
 **Tested.** iPhone 14, iOS 26.6, Threads 460: 51 downward drags, no shrinking. A Xiaomi Mi 8 on Android 10 never showed the problem, so Android protection is unproven. Instagram, Facebook and LINE are untested.
 
 **Limits.** It cannot stop sideways swipes, header drags or the close button. If the game runs in an iframe, the top page needs it too. Content shifts up by 1px. Browsers do not fire `click` for two-finger taps, so use `pointerdown` for two-thumb controls. Meta does not document this gesture, so a Threads update may break it.
+
+**Credits.** [onholdlab](https://github.com/onholdlab/crossroad) and [dot-lab](https://github.com/dot-connects/dot-lab) found and published the off-the-top technique first. This is an independent implementation.
 
 ## License
 
