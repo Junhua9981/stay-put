@@ -1,0 +1,48 @@
+{
+  "name": "stay-put",
+  "version": "0.1.0",
+  "description": "Stop the Threads in-app browser from shrinking or closing your web game when players drag down.",
+  "license": "MIT",
+  "author": "Jun-Hua Wang",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Junhua9981/stay-put.git"
+  },
+  "homepage": "https://github.com/Junhua9981/stay-put#readme",
+  "type": "module",
+  "sideEffects": [
+    "./dist/auto.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./auto": "./dist/auto.js",
+    "./auto.js": "./dist/auto.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs && tsc -p .",
+    "test": "npm run build && playwright test",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "threads",
+    "in-app-browser",
+    "webview",
+    "game",
+    "swipe",
+    "touch",
+    "gesture"
+  ],
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

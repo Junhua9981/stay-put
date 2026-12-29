@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stay-put 示範：往下拉彈弓</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;font:16px/1.4 system-ui,sans-serif;background:#eef3ea;color:#1b2a20}
+nav{display:flex;gap:8px;padding:10px}
+nav a{flex:1;padding:12px 6px;text-align:center;font-weight:600;text-decoration:none;color:inherit;border:1px solid #1b2a20;border-radius:8px}
+nav a.on{background:#1b2a20;color:#fff}
+p{margin:0;padding:0 12px 8px}
+canvas{flex:1;min-height:0;width:100%;touch-action:none}
+</style>
+<script>
+const off = new URLSearchParams(location.search).has('off');
+if (!off) document.write('<script src="../dist/auto.js"><\/script>');
+</script>
+<body>
+<nav><a href="?">有 stay-put</a><a href="?off">沒有</a></nav>
+<p id="s"></p>
+<canvas id="c"></canvas>
+<script>
+document.querySelectorAll('nav a')[off ? 1 : 0].className = 'on';
+document.querySelectorAll('nav a').forEach(a => a.onclick = e => { e.preventDefault(); location.replace(a.href); });
+const c = document.getElementById('c'), g = c.getContext('2d'), info = document.getElementById('s');
+let w, h, score = 0, ball, pull = null, target;
+const home = () => ({ x: w / 2, y: h * .5, vx: 0, vy: 0, fly: false });
+const aim = () => ({ x: 40 + Math.random() * (w - 80), y: 40 + Math.random() * h * .15 });
+const say = () => { info.textContent = '按住球往下拉，放開射靶。命中 ' + score; };
+function size() {
+  const d = devicePixelRatio || 1; w = c.clientWidth; h = c.clientHeight;
+  c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); ball = home(); target = aim();
+}
+const at = e => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+c.onpointerdown = e => { if (!ball.fly && e.isPrimary) { c.setPointerCapture(e.pointerId); pull = at(e); } };
+c.onpointermove = e => { if (pull && e.isPrimary) { const p = at(e); ball.x = w / 2 + p.x - pull.x; ball.y = h * .5 + Math.max(0, p.y - pull.y); } };
+c.onpointerup = () => { if (!pull) return; pull = null; ball.vx = (w / 2 - ball.x) / 7; ball.vy = (h * .5 - ball.y) / 7; ball.fly = ball.vy < -2; if (!ball.fly) ball = home(); };
+c.onpointercancel = () => { pull = null; ball = home(); };
+const dot = (x, y, r, f) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+function frame() {
+  if (ball.fly) {
+    ball.x += ball.vx; ball.y += ball.vy;
+    if (Math.hypot(ball.x - target.x, ball.y - target.y) < 42) { score++; say(); target = aim(); ball = home(); }
+    else if (ball.y < -30 || ball.x < -30 || ball.x > w + 30) ball = home();
+  }
+  g.clearRect(0, 0, w, h);
+  dot(target.x, target.y, 26, '#c8372d'); dot(target.x, target.y, 16, '#fff'); dot(target.x, target.y, 7, '#c8372d');
+  if (!ball.fly) { g.strokeStyle = '#1b2a20'; g.lineWidth = 5; g.beginPath(); g.moveTo(w / 2 - 50, h * .5); g.lineTo(ball.x, ball.y); g.lineTo(w / 2 + 50, h * .5); g.stroke(); }
+  dot(ball.x, ball.y, 20, '#2f6b45');
+  requestAnimationFrame(frame);
+}
+size(); addEventListener('resize', size); say(); frame();
+</script>

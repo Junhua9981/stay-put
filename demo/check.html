@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>stay-put 驗收</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;gap:8px;padding:10px;box-sizing:border-box;font:16px/1.4 system-ui,sans-serif;background:#f4f5f2;color:#1c211d}
+#n{font-size:22px;font-weight:700}
+#g{flex:1;display:grid;place-items:center;background:#fff;border:2px solid;border-radius:10px;-webkit-user-select:none;user-select:none}
+#l{height:80px;overflow:auto;background:#fff;border:1px solid #aab3ab}
+button{min-height:46px;font:inherit;font-weight:600;color:#fff;background:#b3261e;border:0;border-radius:8px}
+</style>
+<script src="../dist/auto.js" data-debug></script>
+<body>
+<div id="n"></div>
+<div id="g">往下拖到 50 次，中間穿插點擊</div>
+<div id="l"></div>
+<button id="b">視窗被縮小了</button>
+<script>
+let d=0,u=0,t=0,c=0,s=0,top0=0,y=0,z=0;
+const $=i=>document.getElementById(i),g=$('g');
+const draw=()=>$('n').textContent='下拖 '+d+'／50，上拖 '+u+'，點擊 '+c+'／'+t+'，縮小 '+s+'，在頂 '+top0;
+$('l').innerHTML='清單：請試捲<br>'+Array.from({length:20},(_,i)=>'項目 '+(i+1)).join('<br>');
+let multi=0;
+g.addEventListener('touchstart',e=>{multi=e.touches.length>1||multi&&e.touches.length>0;y=z=e.touches[0].clientY;if(!stayPutGuard.check())top0++},{passive:true});
+g.addEventListener('touchmove',e=>{z=e.touches[0].clientY},{passive:true});
+g.addEventListener('touchend',e=>{const k=z-y;k>60?d++:k<-60?u++:Math.abs(k)<8&&!multi&&t++;if(!e.touches.length)multi=0;draw()});
+g.onclick=()=>{c++;draw()};
+$('b').onclick=()=>{s++;draw()};
+draw();
+</script>
